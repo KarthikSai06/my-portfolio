@@ -1,0 +1,729 @@
+<!DOCTYPE html>
+<html lang="en" class="h-full w-full">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Karthik Sai — Creative AI Engineer Portfolio</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;800;900&family=Space+Grotesk:wght@400;500;700&display=swap" rel="stylesheet">
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            spaceIndigo: '#05060A',
+            electricCyan: '#00F0FF',
+            neonPurple: '#A855F7',
+            premiumWhite: '#ECECF3',
+            glassBorder: 'rgba(255, 255, 255, 0.08)'
+          },
+          fontFamily: {
+            sans: ['Space Grotesk', 'sans-serif'],
+            serif: ['Cinzel', 'serif']
+          }
+        }
+      }
+    }
+  </script>
+  <style>
+    body {
+      background-color: #05060A;
+      color: #ECECF3;
+      font-family: 'Space Grotesk', sans-serif;
+      overflow: hidden;
+      margin: 0;
+      perspective: 1000px;
+    }
+    
+    /* Viewport Wrapper */
+    .viewport-wrapper {
+      position: relative;
+      width: 100vw;
+      height: 100vh;
+      transform-style: preserve-3d;
+    }
+
+    /* Cinematic stacked sections */
+    .portfolio-section {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100vh;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      padding: 6rem 1.5rem 3rem 1.5rem;
+      box-sizing: border-box;
+      transition: transform 0.9s cubic-bezier(0.16, 1, 0.3, 1), opacity 0.9s cubic-bezier(0.16, 1, 0.3, 1);
+      transform-style: preserve-3d;
+      will-change: transform, opacity;
+      opacity: 0;
+      pointer-events: none;
+    }
+
+    /* Glassmorphism styling */
+    .glass-panel {
+      background: rgba(255, 255, 255, 0.02);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.4);
+    }
+    
+    .glass-card {
+      background: rgba(255, 255, 255, 0.01);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border: 1px solid rgba(255, 255, 255, 0.06);
+      box-shadow: 0 4px 20px 0 rgba(0, 0, 0, 0.3);
+      transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+      transform-style: preserve-3d;
+    }
+    .glass-card:hover {
+      background: rgba(255, 255, 255, 0.03);
+      border-color: rgba(0, 240, 255, 0.25);
+      box-shadow: 0 8px 30px 0 rgba(0, 240, 255, 0.08);
+    }
+
+    /* Custom scrollable inside panels (bypasses scroll-jacking until boundaries) */
+    .scrollable-content {
+      overflow-y: auto;
+      -webkit-overflow-scrolling: touch;
+    }
+    .scrollable-content::-webkit-scrollbar {
+      width: 4px;
+    }
+    .scrollable-content::-webkit-scrollbar-track {
+      background: rgba(255, 255, 255, 0.01);
+    }
+    .scrollable-content::-webkit-scrollbar-thumb {
+      background: rgba(168, 85, 247, 0.2);
+      border-radius: 2px;
+    }
+    .scrollable-content::-webkit-scrollbar-thumb:hover {
+      background: rgba(0, 240, 255, 0.4);
+    }
+
+    /* Magnet and interactive transforms */
+    .magnet-btn {
+      transition: transform 0.2s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    /* 3D tilt elements */
+    .tilt-card {
+      will-change: transform;
+      transition: transform 0.15s ease-out;
+    }
+  </style>
+</head>
+<body class="h-full w-full select-none">
+
+  <!-- Interactive Backdrop Canvas -->
+  <canvas id="backdrop-canvas" class="fixed inset-0 pointer-events-none z-0"></canvas>
+
+  <!-- ================= FIXED HUD NAVIGATION ================= -->
+  <nav class="fixed top-4 left-6 right-6 z-50 glass-panel bg-white/5 backdrop-blur-md rounded-full px-6 py-3 flex justify-between items-center select-none">
+    <div class="flex items-center gap-3">
+      <span class="font-serif tracking-widest text-sm text-electricCyan">KARTHIK SAI</span>
+      <span class="bg-electricCyan/10 text-electricCyan text-[9px] border border-electricCyan/30 px-2 py-0.5 rounded-full font-mono font-bold hidden md:inline">● SEEKING INTERNSHIPS</span>
+    </div>
+    <div class="flex gap-4 font-sans text-xs tracking-wider font-medium text-gray-300">
+      <button onclick="changeSection(0)" class="magnet-btn hover:text-electricCyan transition-colors">01. HOME</button>
+      <button onclick="changeSection(1)" class="magnet-btn hover:text-electricCyan transition-colors">02. PROFILE</button>
+      <button onclick="changeSection(2)" class="magnet-btn hover:text-electricCyan transition-colors">03. WORK</button>
+      <button onclick="changeSection(3)" class="magnet-btn hover:text-electricCyan transition-colors">04. STACKS</button>
+      <button onclick="changeSection(4)" class="magnet-btn hover:text-electricCyan transition-colors">05. TALK</button>
+    </div>
+  </nav>
+
+  <!-- ================= VIEWPORT SCROLL WRAPPER ================= -->
+  <div class="viewport-wrapper z-10">
+
+    <!-- SECTION 01: HERO / INTRO -->
+    <section class="portfolio-section" id="sec-0">
+      <div class="max-w-4xl text-center space-y-6">
+        <div class="glass-card bg-white/5 border border-white/10 px-4 py-1 rounded-full text-[10px] font-mono text-neonPurple inline-block">
+          ▶ COMPUTER SCIENCE & MACHINE LEARNING ARCHITECT
+        </div>
+        <h1 class="font-serif text-5xl md:text-8xl font-black tracking-tight leading-none bg-gradient-to-r from-white via-slate-200 to-electricCyan bg-clip-text text-transparent">
+          INTELLIGENT AGENTS. UNIQUE CODE.
+        </h1>
+        <p class="font-sans text-sm md:text-base text-gray-400 max-w-xl mx-auto leading-relaxed">
+          Hi, I'm Kammala Karthik Sai. A Computer Science student at Dayananda Sagar College of Engineering focusing on offline autonomous AI agents, multi-agent frameworks, and touchless control platforms.
+        </p>
+        <div class="pt-4 flex gap-4 justify-center">
+          <button onclick="changeSection(2)" class="glass-panel hover:bg-white/5 border border-white/15 px-6 py-3 rounded-full text-xs font-bold uppercase tracking-wider text-electricCyan magnet-btn">
+            EXPLORE BLUEPRINTS
+          </button>
+          <button onclick="changeSection(4)" class="bg-white text-spaceIndigo font-sans font-bold px-6 py-3 rounded-full text-xs uppercase tracking-wider hover:opacity-90 magnet-btn">
+            ESTABLISH LINK
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 02: ABOUT / BENTO GRID -->
+    <section class="portfolio-section" id="sec-1">
+      <div class="max-w-6xl w-full flex flex-col justify-center h-full">
+        <div class="border-b border-white/10 pb-3 mb-6 flex justify-between items-baseline shrink-0">
+          <h2 class="font-serif text-3xl font-bold tracking-tight text-premiumWhite">01. SYSTEM PROFILE</h2>
+          <span class="font-mono text-xs text-gray-500">[ LERP depth navigation enabled ]</span>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-6 overflow-y-auto scrollable-content pr-2 max-h-[70vh]">
+          <!-- Profile bio card -->
+          <div class="glass-card p-6 rounded-2xl md:col-span-2 space-y-4 tilt-card">
+            <h3 class="font-serif text-lg font-bold text-electricCyan">SUMMARY LOGS</h3>
+            <p class="text-xs text-gray-400 leading-relaxed font-sans">
+              Currently pursuing a Bachelor of Engineering in Computer Science (Dayananda Sagar College of Engineering, CGPA 9.1/10.0). Driven by hands-on engineering in Python, offline Machine Learning pipelines, and automated agent design.
+            </p>
+            <p class="text-xs text-gray-400 leading-relaxed font-sans">
+              Focused on scaling micro-agents to run locally on low-VRAM devices via model quantization, fine-tuning LLaMA/Gemma layouts, and deploying touchless UI accessibility systems.
+            </p>
+          </div>
+
+          <!-- Academic Stats card -->
+          <div class="glass-card p-6 rounded-2xl md:col-span-1 space-y-4 tilt-card flex flex-col justify-between">
+            <div>
+              <h3 class="font-serif text-lg font-bold text-neonPurple">SCHOLASTIC FILE</h3>
+              <div class="space-y-3 mt-4 text-[11px] font-mono text-gray-400">
+                <div>
+                  <span class="text-white block font-bold">Dayananda Sagar College (B.E.)</span>
+                  <span>CGPA: 9.1 / 10.0 (2022 - 2026)</span>
+                </div>
+                <div>
+                  <span class="text-white block font-bold">Narayana Junior College</span>
+                  <span>Score: 98% (2020 - 2022)</span>
+                </div>
+                <div>
+                  <span class="text-white block font-bold">Khage EM High School</span>
+                  <span>Score: 100% (2019 - 2020)</span>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Achievements card -->
+          <div class="glass-card p-6 rounded-2xl md:col-span-3 grid grid-cols-1 md:grid-cols-2 gap-4 tilt-card">
+            <div>
+              <h3 class="font-serif text-lg font-bold text-premiumWhite">CRITICAL MILESTONES</h3>
+              <ul class="list-disc list-inside text-xs text-gray-400 space-y-2 mt-4 font-sans leading-relaxed">
+                <li>Solved 150+ DSA algorithmic issues on LeetCode.</li>
+                <li>Actively reviewing systems research papers on local RAG, automated function-calling layers, and gesture analysis.</li>
+              </ul>
+            </div>
+            <div class="flex items-center justify-center md:border-l border-white/5 md:pl-4">
+              <div class="text-center font-mono">
+                <span class="block text-4xl font-extrabold text-electricCyan">150+</span>
+                <span class="text-[9px] uppercase tracking-widest text-gray-500">DSA PROBLEMS SOLVED</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 03: PROJECTS SHOWCASE -->
+    <section class="portfolio-section" id="sec-2">
+      <div class="max-w-6xl w-full flex flex-col justify-center h-full">
+        <div class="border-b border-white/10 pb-3 mb-6 flex justify-between items-baseline shrink-0">
+          <h2 class="font-serif text-3xl font-bold tracking-tight text-premiumWhite">02. DEPLOYED AGENTS</h2>
+          <span class="font-mono text-xs text-gray-500">[ hover details to check 3D tilt ]</span>
+        </div>
+
+        <!-- Project Split Grid -->
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 overflow-y-auto scrollable-content pr-2 max-h-[70vh]">
+          <!-- Left directory picker -->
+          <div class="lg:col-span-4 space-y-3 shrink-0">
+            <button onclick="selectProject(0)" class="w-full text-left glass-card p-4 rounded-xl block border border-white/10 hover:border-electricCyan/40 active-project-btn" id="proj-btn-0">
+              <span class="font-mono text-[9px] text-electricCyan block">PROJECT // 01</span>
+              <span class="font-serif text-sm font-bold text-white">AI Mobile Agent</span>
+            </button>
+            <button onclick="selectProject(1)" class="w-full text-left glass-card p-4 rounded-xl block border border-white/10 hover:border-electricCyan/40" id="proj-btn-1">
+              <span class="font-mono text-[9px] text-neonPurple block">PROJECT // 02</span>
+              <span class="font-serif text-sm font-bold text-white">Bharat Monitor</span>
+            </button>
+            <button onclick="selectProject(2)" class="w-full text-left glass-card p-4 rounded-xl block border border-white/10 hover:border-electricCyan/40" id="proj-btn-2">
+              <span class="font-mono text-[9px] text-electricCyan block">PROJECT // 03</span>
+              <span class="font-serif text-sm font-bold text-white">Debate AI Platform</span>
+            </button>
+            <button onclick="selectProject(3)" class="w-full text-left glass-card p-4 rounded-xl block border border-white/10 hover:border-electricCyan/40" id="proj-btn-3">
+              <span class="font-mono text-[9px] text-neonPurple block">PROJECT // 04</span>
+              <span class="font-serif text-sm font-bold text-white">Hand Gesture Controller</span>
+            </button>
+          </div>
+
+          <!-- Right detail preview frame -->
+          <div class="lg:col-span-8 glass-card p-6 rounded-2xl border border-white/10 flex flex-col justify-between tilt-card" id="project-detail-panel">
+            <div class="space-y-4">
+              <div class="flex justify-between items-center">
+                <span class="font-mono text-[9px] bg-electricCyan/10 text-electricCyan px-2 py-0.5 rounded border border-electricCyan/35 uppercase" id="proj-tech">Python, ADB, Ollama, QLoRA</span>
+                <span class="text-xs font-mono text-gray-500">SYS: LIVE</span>
+              </div>
+              <h3 class="font-serif text-2xl font-bold text-white" id="proj-title">AI Mobile Agent</h3>
+              <div class="space-y-2 text-xs text-gray-400 font-sans leading-relaxed">
+                <p id="proj-problem"><strong>Problem:</strong> Users performing repetitive Android UI workflows lack an accessible, offline local automation agent.</p>
+                <p id="proj-solution"><strong>Execution:</strong> Built NLP-to-XML parsing layer driving automated gesture triggers. Integrated a computer vision error recovery algorithm to handle dynamic media wrappers. quantized Gemma-2B models with QLoRA to execute tasks offline on local hardware.</p>
+              </div>
+            </div>
+            <div class="border-t border-white/10 pt-4 mt-6 flex justify-between items-center">
+              <span class="font-mono text-[9px] text-gray-500">GITHUB REPOSITORY ACTIVE</span>
+              <button onclick="playChime(550)" class="text-xs font-bold text-electricCyan hover:underline">ACCESS SOURCE CODE →</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 04: SKILLS MATRIX -->
+    <section class="portfolio-section" id="sec-3">
+      <div class="max-w-6xl w-full flex flex-col justify-center h-full">
+        <div class="border-b border-white/10 pb-3 mb-6 flex justify-between items-baseline shrink-0">
+          <h2 class="font-serif text-3xl font-bold tracking-tight text-premiumWhite">03. TECHNOLOGY COMPATIBILITY</h2>
+          <span class="font-mono text-xs text-gray-500">[ hover skills to tilt in 3D ]</span>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-6 overflow-y-auto scrollable-content pr-2 max-h-[70vh]">
+          <!-- Skill category 1 -->
+          <div class="glass-card p-6 rounded-2xl tilt-card space-y-4">
+            <h3 class="font-serif text-base font-bold text-electricCyan border-b border-white/10 pb-2">AI / ML DRIVERS</h3>
+            <div class="space-y-2 text-xs font-mono text-gray-400">
+              <div class="flex justify-between"><span>NumPy & Pandas</span><span class="text-white">Active</span></div>
+              <div class="flex justify-between"><span>Scikit-Learn</span><span class="text-white">Active</span></div>
+              <div class="flex justify-between"><span>Google MediaPipe</span><span class="text-white">Active</span></div>
+              <div class="flex justify-between"><span>LLM APIs (OpenAI/Groq)</span><span class="text-white">Active</span></div>
+              <div class="flex justify-between"><span>Local LLMs (Ollama)</span><span class="text-white">Active</span></div>
+            </div>
+          </div>
+
+          <!-- Skill category 2 -->
+          <div class="glass-card p-6 rounded-2xl tilt-card space-y-4">
+            <h3 class="font-serif text-base font-bold text-neonPurple border-b border-white/10 pb-2">LANGUAGES & RUNTIMES</h3>
+            <div class="space-y-2 text-xs font-mono text-gray-400">
+              <div class="flex justify-between"><span>Python</span><span class="text-white">Pro</span></div>
+              <div class="flex justify-between"><span>C++ / C</span><span class="text-white">Intermediate</span></div>
+              <div class="flex justify-between"><span>SQL</span><span class="text-white">Intermediate</span></div>
+              <div class="flex justify-between"><span>JavaScript</span><span class="text-white">Active</span></div>
+              <div class="flex justify-between"><span>Node.js / REST APIs</span><span class="text-white">Active</span></div>
+            </div>
+          </div>
+
+          <!-- Skill category 3 -->
+          <div class="glass-card p-6 rounded-2xl tilt-card space-y-4">
+            <h3 class="font-serif text-base font-bold text-electricCyan border-b border-white/10 pb-2">UTILITIES & SYSTEM DB</h3>
+            <div class="space-y-2 text-xs font-mono text-gray-400">
+              <div class="flex justify-between"><span>MySQL</span><span class="text-white">Active</span></div>
+              <div class="flex justify-between"><span>MongoDB</span><span class="text-white">Active</span></div>
+              <div class="flex justify-between"><span>Git & GitHub</span><span class="text-white">Active</span></div>
+              <div class="flex justify-between"><span>ADB / Android Tools</span><span class="text-white">Pro</span></div>
+              <div class="flex justify-between"><span>React / React Native</span><span class="text-white">Active</span></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 05: CONTACT FORM -->
+    <section class="portfolio-section" id="sec-4">
+      <div class="max-w-6xl w-full flex flex-col justify-center h-full">
+        <div class="border-b border-white/10 pb-3 mb-6 flex justify-between items-baseline shrink-0">
+          <h2 class="font-serif text-3xl font-bold tracking-tight text-premiumWhite">04. SECURE TRANSMISSION CHANNEL</h2>
+          <span class="font-mono text-xs text-gray-500">[ direct ping logging ]</span>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-2 gap-8 items-stretch overflow-y-auto scrollable-content pr-2 max-h-[70vh]">
+          <!-- Text logs -->
+          <div class="space-y-6 flex flex-col justify-center">
+            <h3 class="font-serif text-2xl font-bold text-white">ESTABLISH SECURE LINK DATA</h3>
+            <p class="text-xs text-gray-400 leading-relaxed font-sans">
+              Queries or internship coordinates can be routed through this secure terminal. Handshakes are verified and logged directly into our mail channels.
+            </p>
+            <div class="space-y-2 border-l border-electricCyan/30 pl-4 font-mono text-xs text-gray-400">
+              <p>▶ PING ID: <span class="text-white">karthik2005@gmail.com</span></p>
+              <p>▶ NODE TELEPHONE: <span class="text-white">+91 6303350853</span></p>
+              <p>▶ LINKEDIN: <a href="https://linkedin.com/in/k-karthik-sai" target="_blank" class="text-electricCyan underline">k-karthik-sai</a></p>
+              <p>▶ GITHUB: <a href="https://github.com/KarthikSai06" target="_blank" class="text-[#A855F7] underline">KarthikSai06</a></p>
+            </div>
+          </div>
+
+          <!-- Form panel -->
+          <div class="glass-card p-6 rounded-2xl tilt-card">
+            <form onsubmit="event.preventDefault(); playChime(660); alert('Data packet successfully parsed. Link established!');" class="space-y-4 text-xs font-mono">
+              <div>
+                <label class="block text-gray-400 uppercase mb-1">CLIENT HEADER SIGNATURE</label>
+                <input type="text" required placeholder="Innovative Recruiter ID" class="w-full bg-white/5 border border-white/10 rounded-lg p-2.5 text-white focus:outline-none focus:border-electricCyan">
+              </div>
+              <div>
+                <label class="block text-gray-400 uppercase mb-1">LINK ELECTRONIC NODE MAIL</label>
+                <input type="email" required placeholder="nodes@company.com" class="w-full bg-white/5 border border-white/10 rounded-lg p-2.5 text-white focus:outline-none focus:border-electricCyan">
+              </div>
+              <div>
+                <label class="block text-gray-400 uppercase mb-1">DATA BODY PACKET</label>
+                <textarea required rows="3" placeholder="Route specifications here..." class="w-full bg-white/5 border border-white/10 rounded-lg p-2.5 text-white focus:outline-none focus:border-electricCyan"></textarea>
+              </div>
+              <button type="submit" class="w-full bg-gradient-to-r from-electricCyan to-neonPurple hover:from-white hover:to-white text-spaceIndigo font-sans font-bold py-3.5 rounded-lg text-xs uppercase tracking-wider transition-all">
+                TRANSMIT HANDSHAKE
+              </button>
+            </form>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </div>
+
+  <!-- HUD Footer Status -->
+  <footer class="fixed bottom-4 left-6 right-6 z-40 flex justify-between items-center text-[10px] font-mono text-gray-500 select-none">
+    <span>SYSTEM PORT: Active (22 SSL)</span>
+    <span>USE MOUSE WHEEL OR NAV TO TRANSITION Z-AXIS CAMERA</span>
+  </footer>
+
+  <!-- ================= MASTER CONTROLLERS & PHYSICS SCRIPTS ================= -->
+  <script>
+    // 1. PROJECT DATA ARCHIVE
+    const projectDatabase = [
+      {
+        tech: "Python, ADB, Ollama, QLoRA",
+        title: "AI Mobile Agent",
+        problem: "<strong>Problem:</strong> Users performing repetitive Android UI workflows lack an accessible, offline local automation agent.",
+        solution: "<strong>Execution:</strong> Built NLP-to-XML parsing layer driving automated gesture triggers. Integrated a computer vision error recovery algorithm to handle dynamic media wrappers. quantized Gemma-2B models with QLoRA to execute tasks offline on local hardware."
+      },
+      {
+        tech: "React, Node.js, MongoDB",
+        title: "Bharat Monitor",
+        problem: "<strong>Problem:</strong> No single platform aggregates India's national news, micro-indices, market data, and weather into one actionable, AI-enhanced view.",
+        solution: "<strong>Execution:</strong> Created tiered public/VIP user structures, delivering Gemini & LLaMA text analyses. Integrated 10+ feed wire sources scaling live Mongo operations and Recharts financial tickers."
+      },
+      {
+        tech: "FastAPI, Hugging Face, SSE, Python",
+        title: "Debate AI Platform",
+        problem: "<strong>Problem:</strong> Students and professionals lack an interactive tool for practicing structured argumentation against AI-driven counterparts.",
+        solution: "<strong>Execution:</strong> Programmed a 3-process SSE stream system (Moderator, Pro, Con). Built custom Reddit scraping pipelines training specialized LLaMA model variations published on Hugging Face."
+      },
+      {
+        tech: "Python, Kotlin, MediaPipe, CameraX",
+        title: "Hand Gesture Controller",
+        problem: "<strong>Problem:</strong> Users with motor impairments or hands-free scenarios lack intuitive touchless control for Android devices.",
+        solution: "<strong>Execution:</strong> Mapped real-time camera gestures to swipe/tap operations via Android Accessibility Service. Designed custom extensible gesture retrain loops saving CSV points for retraining."
+      }
+    ];
+
+    function selectProject(idx) {
+      playChime(400 + idx * 50);
+      
+      // Update buttons
+      for (let i = 0; i < 4; i++) {
+        const btn = document.getElementById(`proj-btn-${i}`);
+        if (i === idx) {
+          btn.classList.add('border-electricCyan');
+          btn.classList.remove('border-white/10');
+        } else {
+          btn.classList.remove('border-electricCyan');
+          btn.classList.add('border-white/10');
+        }
+      }
+
+      // Update text details
+      const data = projectDatabase[idx];
+      document.getElementById('proj-tech').textContent = data.tech;
+      document.getElementById('proj-title').textContent = data.title;
+      document.getElementById('proj-problem').innerHTML = data.problem;
+      document.getElementById('proj-solution').innerHTML = data.solution;
+    }
+
+    // 2. WEB AUDIO API SYNTHESIZER
+    let audioCtx = null;
+    function initAudio() {
+      if (!audioCtx) {
+        audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+      }
+    }
+
+    function playChime(freq = 600, duration = 0.15) {
+      try {
+        initAudio();
+        if (audioCtx.state === 'suspended') audioCtx.resume();
+        const now = audioCtx.currentTime;
+        const osc = audioCtx.createOscillator();
+        const gain = audioCtx.createGain();
+        
+        osc.type = 'sine';
+        osc.frequency.setValueAtTime(freq, now);
+        osc.frequency.exponentialRampToValueAtTime(100, now + duration);
+        
+        gain.gain.setValueAtTime(0.08, now);
+        gain.gain.exponentialRampToValueAtTime(0.0001, now + duration);
+        
+        osc.connect(gain);
+        gain.connect(audioCtx.destination);
+        
+        osc.start(now);
+        osc.stop(now + duration);
+      } catch (e) {
+        console.error(e);
+      }
+    }
+
+    // 3. CINEMATIC 3D Z-AXIS CAMERA DEPTH SCROLL
+    let currentSection = 0;
+    const totalSections = 5;
+    let isTransitioning = false;
+    let touchStartY = 0;
+
+    function changeSection(idx) {
+      if (idx === currentSection) return;
+      playChime(300 + idx * 80);
+      currentSection = idx;
+      updateSectionTransforms();
+    }
+
+    function updateSectionTransforms() {
+      const sections = document.querySelectorAll('.portfolio-section');
+      sections.forEach((sec, idx) => {
+        if (idx === currentSection) {
+          // Active
+          sec.style.transform = 'translate3d(0, 0, 0) scale(1)';
+          sec.style.opacity = '1';
+          sec.style.pointerEvents = 'auto';
+          sec.style.zIndex = '10';
+        } else if (idx < currentSection) {
+          // Scrolled past: scale down, shift up, push deep into screen Z-plane
+          sec.style.transform = 'translate3d(0, -35vh, -200px) scale(0.85) rotateX(15deg)';
+          sec.style.opacity = '0';
+          sec.style.pointerEvents = 'none';
+          sec.style.zIndex = '5';
+        } else {
+          // Scrolled upcoming: scale up, shift down, pull forward in screen Z-plane
+          sec.style.transform = 'translate3d(0, 100vh, 200px) scale(1.2) rotateX(-15deg)';
+          sec.style.opacity = '0';
+          sec.style.pointerEvents = 'none';
+          sec.style.zIndex = '1';
+        }
+      });
+    }
+
+    // Initialize transforms
+    updateSectionTransforms();
+
+    // Wheel Scroll Jack Interception
+    window.addEventListener('wheel', (e) => {
+      // Find if we are scrolling inside a scrollable container
+      const path = e.composedPath();
+      let isInsideScrollable = false;
+      let scrollableEl = null;
+
+      for (let i = 0; i < path.length; i++) {
+        const el = path[i];
+        if (el.classList && el.classList.contains('scrollable-content')) {
+          isInsideScrollable = true;
+          scrollableEl = el;
+          break;
+        }
+      }
+
+      if (isInsideScrollable && scrollableEl) {
+        const scrollTop = scrollableEl.scrollTop;
+        const scrollHeight = scrollableEl.scrollHeight;
+        const clientHeight = scrollableEl.clientHeight;
+
+        const atTop = scrollTop === 0;
+        const atBottom = Math.abs(scrollHeight - scrollTop - clientHeight) < 1.5;
+
+        // If at top edge and trying to scroll up, allow global page shift
+        // If at bottom edge and trying to scroll down, allow global page shift
+        if (e.deltaY < 0 && !atTop) return;
+        if (e.deltaY > 0 && !atBottom) return;
+      }
+
+      if (isTransitioning) return;
+
+      const direction = e.deltaY > 0 ? 1 : -1;
+      const target = currentSection + direction;
+
+      if (target >= 0 && target < totalSections) {
+        isTransitioning = true;
+        currentSection = target;
+        updateSectionTransforms();
+        setTimeout(() => { isTransitioning = false; }, 900);
+      }
+    }, { passive: true });
+
+    // Touch Swipe Support for Mobile Device Screens
+    window.addEventListener('touchstart', (e) => {
+      touchStartY = e.touches[0].clientY;
+    }, { passive: true });
+
+    window.addEventListener('touchend', (e) => {
+      if (isTransitioning) return;
+      
+      const path = e.composedPath();
+      let isInsideScrollable = false;
+      for (let i = 0; i < path.length; i++) {
+        const el = path[i];
+        if (el.classList && el.classList.contains('scrollable-content')) {
+          isInsideScrollable = true;
+          break;
+        }
+      }
+      if (isInsideScrollable) return;
+
+      const touchEndY = e.changedTouches[0].clientY;
+      const diffY = touchStartY - touchEndY;
+
+      if (Math.abs(diffY) > 50) {
+        const direction = diffY > 0 ? 1 : -1;
+        const target = currentSection + direction;
+
+        if (target >= 0 && target < totalSections) {
+          isTransitioning = true;
+          currentSection = target;
+          updateSectionTransforms();
+          setTimeout(() => { isTransitioning = false; }, 900);
+        }
+      }
+    }, { passive: true });
+
+    // 4. 3D CARD HOVER TILT SCRIPTS
+    const cards = document.querySelectorAll('.tilt-card');
+    cards.forEach(card => {
+      card.addEventListener('mousemove', (e) => {
+        const rect = card.getBoundingClientRect();
+        const x = e.clientX - rect.left;
+        const y = e.clientY - rect.top;
+        
+        const centerX = rect.width / 2;
+        const centerY = rect.height / 2;
+        
+        const rotateX = -12 * ((y - centerY) / centerY);
+        const rotateY = 12 * ((x - centerX) / centerX);
+        
+        card.style.transform = `perspective(1000px) rotateX(${rotateX}deg) rotateY(${rotateY}deg) scale3d(1.02, 1.02, 1.02)`;
+      });
+      
+      card.addEventListener('mouseleave', () => {
+        card.style.transform = 'perspective(1000px) rotateX(0deg) rotateY(0deg) scale3d(1, 1, 1)';
+      });
+    });
+
+    // 5. PROXIMITY MAGNET ENGINE
+    const magnets = document.querySelectorAll('.magnet-btn');
+    magnets.forEach(btn => {
+      btn.addEventListener('mousemove', (e) => {
+        const rect = btn.getBoundingClientRect();
+        const x = e.clientX - rect.left - rect.width / 2;
+        const y = e.clientY - rect.top - rect.height / 2;
+        
+        btn.style.transform = `translate(${x * 0.3}px, ${y * 0.3}px)`;
+      });
+      
+      btn.addEventListener('mouseleave', () => {
+        btn.style.transform = 'translate(0px, 0px)';
+      });
+    });
+
+    // 6. BACKDROP CANVAS CONSTELLATION GRAPHICS
+    const canvas = document.getElementById('backdrop-canvas');
+    const ctx = canvas.getContext('2d');
+    let particles = [];
+    let canvasW = canvas.width = window.innerWidth;
+    let canvasH = canvas.height = window.innerHeight;
+
+    window.addEventListener('resize', () => {
+      canvasW = canvas.width = window.innerWidth;
+      canvasH = canvas.height = window.innerHeight;
+    });
+
+    class Particle {
+      constructor() {
+        this.x = Math.random() * canvasW;
+        this.y = Math.random() * canvasH;
+        this.vx = (Math.random() - 0.5) * 0.4;
+        this.vy = (Math.random() - 0.5) * 0.4;
+        this.radius = Math.random() * 2 + 1;
+        this.color = `rgba(${Math.random() > 0.5 ? '0, 240, 255' : '168, 85, 247'}, 0.4)`;
+      }
+      update() {
+        this.x += this.vx;
+        this.y += this.vy;
+        
+        if (this.x < 0 || this.x > canvasW) this.vx *= -1;
+        if (this.y < 0 || this.y > canvasH) this.vy *= -1;
+      }
+      draw() {
+        ctx.beginPath();
+        ctx.arc(this.x, this.y, this.radius, 0, Math.PI * 2);
+        ctx.fillStyle = this.color;
+        ctx.fill();
+      }
+    }
+
+    for (let i = 0; i < 70; i++) {
+      particles.push(new Particle());
+    }
+
+    let mouseCoords = { x: null, y: null, radius: 140 };
+    window.addEventListener('mousemove', (e) => {
+      mouseCoords.x = e.clientX;
+      mouseCoords.y = e.clientY;
+    });
+    window.addEventListener('mouseleave', () => {
+      mouseCoords.x = null;
+      mouseCoords.y = null;
+    });
+
+    function loopBackdrop() {
+      ctx.clearRect(0, 0, canvasW, canvasH);
+      
+      particles.forEach(p => {
+        p.update();
+        p.draw();
+      });
+      
+      for (let i = 0; i < particles.length; i++) {
+        for (let j = i + 1; j < particles.length; j++) {
+          const dx = particles[i].x - particles[j].x;
+          const dy = particles[i].y - particles[j].y;
+          const dist = Math.sqrt(dx * dx + dy * dy);
+          
+          if (dist < 100) {
+            ctx.beginPath();
+            ctx.moveTo(particles[i].x, particles[i].y);
+            ctx.lineTo(particles[j].x, particles[j].y);
+            ctx.strokeStyle = `rgba(168, 85, 247, ${0.12 * (1 - dist / 100)})`;
+            ctx.lineWidth = 0.5;
+            ctx.stroke();
+          }
+        }
+      }
+      
+      if (mouseCoords.x && mouseCoords.y) {
+        particles.forEach(p => {
+          const dx = p.x - mouseCoords.x;
+          const dy = p.y - mouseCoords.y;
+          const dist = Math.sqrt(dx * dx + dy * dy);
+          if (dist < mouseCoords.radius) {
+            p.x -= dx * 0.015;
+            p.y -= dy * 0.015;
+            
+            ctx.beginPath();
+            ctx.moveTo(p.x, p.y);
+            ctx.lineTo(mouseCoords.x, mouseCoords.y);
+            ctx.strokeStyle = `rgba(0, 240, 255, ${0.08 * (1 - dist / mouseCoords.radius)})`;
+            ctx.lineWidth = 0.5;
+            ctx.stroke();
+          }
+        });
+      }
+      
+      requestAnimationFrame(loopBackdrop);
+    }
+    loopBackdrop();
+
+    // Trigger audio activations
+    window.addEventListener('click', initAudio, { once: true });
+  </script>
+</body>
+</html>

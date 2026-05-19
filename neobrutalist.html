@@ -1,0 +1,415 @@
+<!DOCTYPE html>
+<html lang="en" class="h-full w-full">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>K. Arya — Neo-Brutalist Developer & Creator</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;700;800&family=Playfair+Display:ital,wght@0,600;0,800;1,700&display=swap" rel="stylesheet">
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            indigoVelvet: '#0B0C10',
+            premiumWhite: '#FFFFFF',
+            marigold: '#FFB000',
+            charcoal: '#1F2833'
+          },
+          fontFamily: {
+            sans: ['Space Grotesk', 'sans-serif'],
+            serif: ['Playfair Display', 'serif']
+          },
+          borderWidth: {
+            '3': '3px',
+            '4': '4px',
+          },
+          boxShadow: {
+            'brutal': '4px 4px 0px 0px #0B0C10',
+            'brutal-lg': '8px 8px 0px 0px #0B0C10',
+            'brutal-gold': '4px 4px 0px 0px #FFB000',
+            'brutal-hover': '6px 6px 0px 0px #0B0C10'
+          }
+        }
+      }
+    }
+  </script>
+  <style>
+    body {
+      overflow-x: hidden;
+      background-color: #F3F4F6;
+      color: #0B0C10;
+      font-family: 'Space Grotesk', sans-serif;
+    }
+    
+    /* Hardware accelerated smooth scroll container */
+    #scroll-container {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100vh;
+      overflow: hidden;
+      pointer-events: auto;
+    }
+    
+    #scroll-content {
+      will-change: transform;
+      position: absolute;
+      width: 100%;
+      top: 0;
+      left: 0;
+    }
+
+    .brutal-card {
+      background-color: #FFFFFF;
+      border: 3px solid #0B0C10;
+      box-shadow: 4px 4px 0px 0px #0B0C10;
+      transition: all 0.2s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+    .brutal-card:hover {
+      transform: translate(-2px, -2px);
+      box-shadow: 6px 6px 0px 0px #FFB000;
+    }
+
+    .brutal-btn {
+      background-color: #FFB000;
+      border: 2px solid #0B0C10;
+      box-shadow: 3px 3px 0px 0px #0B0C10;
+      transition: all 0.1s ease-out;
+      font-weight: 700;
+      display: inline-block;
+    }
+    .brutal-btn:hover {
+      transform: translate(-1px, -1px);
+      box-shadow: 4px 4px 0px 0px #0B0C10;
+      background-color: #FFA000;
+    }
+    .brutal-btn:active {
+      transform: translate(2px, 2px);
+      box-shadow: 1px 1px 0px 0px #0B0C10;
+    }
+
+    /* Magnet effect transition speed */
+    .magnet-target {
+      transition: transform 0.2s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+  </style>
+</head>
+<body class="h-full w-full">
+
+  <!-- ================= FIXED HUD HEADER ================= -->
+  <header class="fixed top-0 left-0 w-full z-50 bg-[#F3F4F6] border-b-3 border-[#0B0C10] px-6 py-4 flex justify-between items-center">
+    <div class="flex items-center gap-2">
+      <a href="index.html" class="bg-[#0B0C10] text-premiumWhite px-3 py-1 font-bold text-xs uppercase hover:bg-marigold hover:text-black">
+        ← BACK TO DECKS
+      </a>
+      <span class="font-bold text-sm tracking-wider uppercase hidden sm:inline">K. ARYA // DEV & DES</span>
+    </div>
+    <div class="flex gap-4">
+      <a href="#about" class="text-xs uppercase font-bold hover:underline">01. ABOUT</a>
+      <a href="#projects" class="text-xs uppercase font-bold hover:underline">02. WORK</a>
+      <a href="#skills" class="text-xs uppercase font-bold hover:underline">03. SKILLS</a>
+      <a href="#contact" class="text-xs uppercase font-bold hover:underline">04. TALK</a>
+    </div>
+  </header>
+
+  <!-- ================= LERP SMOOTH SCROLL WORKSPACE ================= -->
+  <div id="scroll-container">
+    <div id="scroll-content" class="pt-24 pb-20 px-6 md:px-12 max-w-7xl mx-auto space-y-24">
+      
+      <!-- HERO SECTION -->
+      <section id="about" class="grid grid-cols-1 lg:grid-cols-3 gap-8 items-center min-h-[70vh]">
+        <!-- Headline Grid -->
+        <div class="lg:col-span-2 space-y-6">
+          <div class="flex items-center gap-2">
+            <span class="w-3.5 h-3.5 bg-marigold border border-black inline-block"></span>
+            <span class="font-mono text-xs uppercase tracking-widest text-gray-500 font-bold">AVANT-GARDE WEB LAB</span>
+          </div>
+          <h1 class="font-serif text-5xl md:text-7xl font-extrabold text-[#0B0C10] leading-none">
+            BREAKING WEBPAGES WITH RAW <span class="bg-marigold px-2 py-0.5 border-2 border-black inline-block shadow-brutal mt-1">CODE & DESIGN.</span>
+          </h1>
+          <p class="font-sans text-base text-[#1F2833] max-w-xl leading-relaxed">
+            Hi, I’m Arya. An award-winning creative developer focusing on web architectures, micro-animations, and physics-based interactions. I build interfaces that react, bend, and chime.
+          </p>
+          <div class="pt-4 flex gap-4">
+            <!-- Magnet Target Buttons -->
+            <a href="#projects" class="brutal-btn px-6 py-3 magnet-target font-bold uppercase text-sm">
+              EXPLORE MY WORK
+            </a>
+            <a href="#contact" class="bg-premiumWhite border-2 border-black shadow-brutal px-6 py-3 text-sm font-bold uppercase hover:bg-marigold transition-colors duration-150">
+              LET'S COLLAB
+            </a>
+          </div>
+        </div>
+
+        <!-- Profile / Decorative Frame -->
+        <div class="lg:col-span-1">
+          <div class="brutal-card p-4 relative bg-premiumWhite border-4">
+            <div class="absolute -top-3 -right-3 bg-indigoVelvet text-premiumWhite border-2 border-black px-3 py-1 font-mono text-[10px] font-bold">
+              SYS: OK
+            </div>
+            <img src="https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=600&q=80" alt="Creative portrait representation" class="w-full h-80 object-cover border-2 border-black">
+            <div class="mt-4 border-t border-black pt-3 flex justify-between text-xs font-mono text-gray-500">
+              <span>DESIGNER & CODER</span>
+              <span>EST. 2021</span>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- PROJECTS SECTION -->
+      <section id="projects" class="space-y-8">
+        <div class="border-b-3 border-black pb-4 flex justify-between items-baseline">
+          <h2 class="font-serif text-4xl font-extrabold">FEATURED WORK</h2>
+          <span class="font-mono text-xs text-gray-500 uppercase tracking-widest">[ 03 PORTFOLIO DEPLOYMENTS ]</span>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+          
+          <!-- Project Card 1 -->
+          <div class="brutal-card p-5 flex flex-col justify-between border-4">
+            <div>
+              <div class="relative overflow-hidden border-2 border-black mb-4 group">
+                <img src="https://images.unsplash.com/photo-1551288049-bebda4e38f71?auto=format&fit=crop&w=600&q=80" alt="Data analytics UI mock" class="w-full h-48 object-cover group-hover:scale-105 transition-transform duration-300">
+                <span class="absolute top-2 left-2 bg-indigoVelvet text-premiumWhite px-2 py-0.5 text-[9px] font-mono font-bold uppercase">FINTECH LAB</span>
+              </div>
+              <h3 class="font-serif text-xl font-bold mb-2">Alpha Trader Analytics</h3>
+              <p class="text-xs text-charcoal leading-relaxed mb-4">
+                Designed and built a custom data terminal showing real-time market indices, interactive charting widgets, and micro-animations.
+              </p>
+            </div>
+            <div class="border-t border-gray-200 pt-3 flex justify-between items-center mt-4">
+              <span class="font-mono text-[9px] text-gray-500">VANILLA JS, SVG</span>
+              <button onclick="playClickChime()" class="text-xs font-bold uppercase underline text-marigold hover:text-black">LAUNCH CODE →</button>
+            </div>
+          </div>
+
+          <!-- Project Card 2 -->
+          <div class="brutal-card p-5 flex flex-col justify-between border-4">
+            <div>
+              <div class="relative overflow-hidden border-2 border-black mb-4 group">
+                <img src="https://images.unsplash.com/photo-1498050108023-c5249f4df085?auto=format&fit=crop&w=600&q=80" alt="Code IDE screen" class="w-full h-48 object-cover group-hover:scale-105 transition-transform duration-300">
+                <span class="absolute top-2 left-2 bg-indigoVelvet text-premiumWhite px-2 py-0.5 text-[9px] font-mono font-bold uppercase">CREATIVE CODING</span>
+              </div>
+              <h3 class="font-serif text-xl font-bold mb-2">Sonic Canvas Engine</h3>
+              <p class="text-xs text-charcoal leading-relaxed mb-4">
+                An interactive Web Audio canvas mapping pixel coordinates to frequency nodes, generating digital synthesis streams dynamically.
+              </p>
+            </div>
+            <div class="border-t border-gray-200 pt-3 flex justify-between items-center mt-4">
+              <span class="font-mono text-[9px] text-gray-500">CANVAS, AUDIO API</span>
+              <button onclick="playClickChime()" class="text-xs font-bold uppercase underline text-marigold hover:text-black">LAUNCH CODE →</button>
+            </div>
+          </div>
+
+          <!-- Project Card 3 -->
+          <div class="brutal-card p-5 flex flex-col justify-between border-4">
+            <div>
+              <div class="relative overflow-hidden border-2 border-black mb-4 group">
+                <img src="https://images.unsplash.com/photo-1541462608141-2f58c87a996d?auto=format&fit=crop&w=600&q=80" alt="Typography logo sketch" class="w-full h-48 object-cover group-hover:scale-105 transition-transform duration-300">
+                <span class="absolute top-2 left-2 bg-indigoVelvet text-premiumWhite px-2 py-0.5 text-[9px] font-mono font-bold uppercase">EDITORIAL WEB</span>
+              </div>
+              <h3 class="font-serif text-xl font-bold mb-2">Chronicle Gazette Layout</h3>
+              <p class="text-xs text-charcoal leading-relaxed mb-4">
+                A modern scrollytelling news tracking design incorporating custom linear scroll engines and highly responsive CSS grids.
+              </p>
+            </div>
+            <div class="border-t border-gray-200 pt-3 flex justify-between items-center mt-4">
+              <span class="font-mono text-[9px] text-gray-500">HTML, TAILWIND</span>
+              <button onclick="playClickChime()" class="text-xs font-bold uppercase underline text-marigold hover:text-black">LAUNCH CODE →</button>
+            </div>
+          </div>
+
+        </div>
+      </section>
+
+      <!-- SKILLS SECTION -->
+      <section id="skills" class="space-y-8">
+        <div class="border-b-3 border-black pb-4 flex justify-between items-baseline">
+          <h2 class="font-serif text-4xl font-extrabold">ACTIVE STACK</h2>
+          <span class="font-mono text-xs text-gray-500 uppercase tracking-widest">[ HOVER CARDS TO TRIGGER SYNTH SOUND ]</span>
+        </div>
+
+        <!-- Grid of interactive skill cards -->
+        <div class="grid grid-cols-2 md:grid-cols-4 gap-4">
+          
+          <div onmouseenter="playMechanicalSound()" class="brutal-card p-4 border-3 text-center cursor-pointer hover:bg-marigold/10">
+            <span class="block font-mono text-3xl font-black mb-1">HTML5</span>
+            <span class="text-[10px] font-bold text-gray-500 uppercase tracking-wider">Semantic Architecture</span>
+          </div>
+
+          <div onmouseenter="playMechanicalSound()" class="brutal-card p-4 border-3 text-center cursor-pointer hover:bg-marigold/10">
+            <span class="block font-mono text-3xl font-black mb-1">CSS3</span>
+            <span class="text-[10px] font-bold text-gray-500 uppercase tracking-wider">Grid, Flex & Variables</span>
+          </div>
+
+          <div onmouseenter="playMechanicalSound()" class="brutal-card p-4 border-3 text-center cursor-pointer hover:bg-marigold/10">
+            <span class="block font-mono text-3xl font-black mb-1">JS ES6</span>
+            <span class="text-[10px] font-bold text-gray-500 uppercase tracking-wider">Custom Physics & Lerp</span>
+          </div>
+
+          <div onmouseenter="playMechanicalSound()" class="brutal-card p-4 border-3 text-center cursor-pointer hover:bg-marigold/10">
+            <span class="block font-mono text-3xl font-black mb-1">WEB GL</span>
+            <span class="text-[10px] font-bold text-gray-500 uppercase tracking-wider">Shaders & Canvas</span>
+          </div>
+
+        </div>
+      </section>
+
+      <!-- CONTACT SECTION -->
+      <section id="contact" class="grid grid-cols-1 lg:grid-cols-2 gap-8 items-stretch pb-16">
+        <div class="space-y-6">
+          <h2 class="font-serif text-4xl font-extrabold">LET'S BUILD A RENAISSANCE WEB.</h2>
+          <p class="text-sm text-charcoal leading-relaxed">
+            Need custom web interactions, custom layout engines, or high-performance scrollytelling designs? Drop your project specifications. I reply within 24 hours.
+          </p>
+          <div class="space-y-2 border-l-3 border-marigold pl-4 font-mono text-xs">
+            <p>📧 EMAIL: <span class="underline font-bold">arya@avantgardecodex.io</span></p>
+            <p>📍 LOCATION: <span class="font-bold">Bangalore, IN</span></p>
+            <p>🕒 ZONE: <span class="font-bold">IST (GMT +5:30)</span></p>
+          </div>
+        </div>
+
+        <div class="brutal-card p-6 border-4 bg-premiumWhite">
+          <form onsubmit="event.preventDefault(); playClickChime(); alert('Message transmission simulated! Thanks for testing.');" class="space-y-4">
+            <div>
+              <label class="block text-xs uppercase font-bold mb-1">Your Name</label>
+              <input type="text" placeholder="Design Director" required class="w-full bg-[#F3F4F6] border-2 border-black p-2.5 text-xs focus:outline-none placeholder-gray-400 font-sans">
+            </div>
+            <div>
+              <label class="block text-xs uppercase font-bold mb-1">Email Address</label>
+              <input type="email" placeholder="collab@agency.com" required class="w-full bg-[#F3F4F6] border-2 border-black p-2.5 text-xs focus:outline-none placeholder-gray-400 font-sans">
+            </div>
+            <div>
+              <label class="block text-xs uppercase font-bold mb-1">Project Summary</label>
+              <textarea placeholder="I need an immersive WebGL landing page..." rows="3" required class="w-full bg-[#F3F4F6] border-2 border-black p-2.5 text-xs focus:outline-none placeholder-gray-400 font-sans"></textarea>
+            </div>
+            <button type="submit" class="brutal-btn w-full py-3 text-xs uppercase text-center font-bold tracking-wider magnet-target">
+              TRANSMIT SPECIFICATIONS
+            </button>
+          </form>
+        </div>
+      </section>
+
+    </div>
+  </div>
+
+  <!-- ================= SCRIPTS ================= -->
+  <script>
+    // 1. LERP INERTIA SMOOTH SCROLL ENGINE
+    let targetY = 0;
+    let currentY = 0;
+    const scrollContainer = document.getElementById('scroll-container');
+    const scrollContent = document.getElementById('scroll-content');
+
+    function resizeScrollWorkspace() {
+      document.body.style.height = `${scrollContent.clientHeight}px`;
+    }
+    window.addEventListener('resize', resizeScrollWorkspace);
+    window.addEventListener('load', () => {
+      resizeScrollWorkspace();
+      setInterval(resizeScrollWorkspace, 1000);
+    });
+
+    window.addEventListener('scroll', () => {
+      targetY = window.scrollY;
+    });
+
+    function loopScroll() {
+      currentY += (targetY - currentY) * 0.082;
+      if (Math.abs(targetY - currentY) < 0.01) {
+        currentY = targetY;
+      }
+      scrollContent.style.transform = `translate3d(0, ${-currentY}px, 0)`;
+      requestAnimationFrame(loopScroll);
+    }
+    requestAnimationFrame(loopScroll);
+
+    // 2. HOVER MAGNET EFFECT SCRIPT
+    const magnets = document.querySelectorAll('.magnet-target');
+    magnets.forEach(btn => {
+      btn.addEventListener('mousemove', (e) => {
+        const rect = btn.getBoundingClientRect();
+        // Calculate offset from center of button
+        const x = e.clientX - rect.left - rect.width / 2;
+        const y = e.clientY - rect.top - rect.height / 2;
+        
+        btn.style.transform = `translate(${x * 0.35}px, ${y * 0.35}px)`;
+      });
+      btn.addEventListener('mouseleave', () => {
+        btn.style.transform = 'translate(0px, 0px)';
+      });
+    });
+
+    // 3. SYNTHESIZED SOUNDS (WEB AUDIO API)
+    let audioCtx = null;
+
+    function initAudioContext() {
+      if (!audioCtx) {
+        const AudioContext = window.AudioContext || window.webkitAudioContext;
+        audioCtx = new AudioContext();
+      }
+    }
+
+    // Soft mechanical click for key actions
+    function playClickChime() {
+      try {
+        initAudioContext();
+        if (audioCtx.state === 'suspended') audioCtx.resume();
+        
+        const now = audioCtx.currentTime;
+        const osc = audioCtx.createOscillator();
+        const gain = audioCtx.createGain();
+        
+        osc.connect(gain);
+        gain.connect(audioCtx.destination);
+        
+        osc.type = 'sine';
+        osc.frequency.setValueAtTime(600, now);
+        osc.frequency.exponentialRampToValueAtTime(100, now + 0.12);
+        
+        gain.gain.setValueAtTime(0.12, now);
+        gain.gain.exponentialRampToValueAtTime(0.0001, now + 0.12);
+        
+        osc.start(now);
+        osc.stop(now + 0.12);
+      } catch (e) {
+        console.error("Audio block failed", e);
+      }
+    }
+
+    // Mechanical synthesizer tone for card hover
+    function playMechanicalSound() {
+      try {
+        initAudioContext();
+        if (audioCtx.state === 'suspended') audioCtx.resume();
+        
+        const now = audioCtx.currentTime;
+        const osc = audioCtx.createOscillator();
+        const gain = audioCtx.createGain();
+        
+        osc.connect(gain);
+        gain.connect(audioCtx.destination);
+        
+        osc.type = 'triangle';
+        osc.frequency.setValueAtTime(180, now);
+        osc.frequency.setValueAtTime(360, now + 0.03);
+        
+        gain.gain.setValueAtTime(0.05, now);
+        gain.gain.exponentialRampToValueAtTime(0.0001, now + 0.08);
+        
+        osc.start(now);
+        osc.stop(now + 0.08);
+      } catch (e) {
+        console.error("Audio block failed", e);
+      }
+    }
+
+    // Ensure audio can activate
+    window.addEventListener('click', initAudioContext, { once: true });
+  </script>
+</body>
+</html>
